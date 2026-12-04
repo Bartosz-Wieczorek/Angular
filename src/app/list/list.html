@@ -1,0 +1,19 @@
+<div class="list">
+  <h3>Lista</h3>
+
+  <input #newItem type="text" placeholder="Wpisz tekst" (keyup.enter)="add(newItem)" />
+  <button (click)="add(newItem)">Dodaj</button>
+
+  @if (items().length === 0) {
+    <p>Lista jest pusta.</p>
+  } @else {
+    <ul>
+      @for (item of items(); track $index) {
+        <li>
+          {{ item }}
+          <a href="#" (click)="remove($index); $event.preventDefault()">usuń</a>
+        </li>
+      }
+    </ul>
+  }
+</div>
