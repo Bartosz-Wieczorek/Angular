@@ -1,0 +1,30 @@
+mat-button-toggle-group {
+  margin-bottom: 16px;
+}
+
+.error-card {
+  max-width: 500px;
+}
+
+.warn-icon {
+  color: #d32f2f;
+}
+
+.error-screen {
+  text-align: center;
+  padding: 32px 16px;
+}
+
+.big-icon {
+  font-size: 96px;
+  width: 96px;
+  height: 96px;
+  color: #d32f2f;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 16px;
+}

@@ -1,0 +1,13 @@
+mat-button-toggle-group {
+  margin-bottom: 16px;
+}
+
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.card {
+  width: 240px;
+}

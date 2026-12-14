@@ -1,12 +1,35 @@
 <h2>Lokalizacje</h2>
 
-<ul>
-  @for (location of locations(); track location.id) {
-    <li>
-      <a [routerLink]="['/details', location.id]">{{ location.city }} ({{ location.country }})</a>
-      – {{ location.latitude }}, {{ location.longitude }}
-    </li>
-  } @empty {
-    <li>Brak lokalizacji.</li>
-  }
-</ul>
+<mat-button-toggle-group [value]="variant()" (change)="variant.set($event.value)">
+  <mat-button-toggle [value]="1">1</mat-button-toggle>
+  <mat-button-toggle [value]="2">2</mat-button-toggle>
+</mat-button-toggle-group>
+
+@if (variant() === 1) {
+  <div class="cards">
+    @for (location of locations(); track location.id) {
+      <mat-card appearance="outlined" class="card">
+        <mat-card-header>
+          <mat-card-title>{{ location.city }}</mat-card-title>
+          <mat-card-subtitle>{{ location.country }}</mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content>
+          <p>{{ location.latitude }}, {{ location.longitude }}</p>
+        </mat-card-content>
+        <mat-card-actions>
+          <a matButton="filled" [routerLink]="['/details', location.id]">Pokaż pomiary</a>
+        </mat-card-actions>
+      </mat-card>
+    }
+  </div>
+} @else {
+  <mat-nav-list>
+    @for (location of locations(); track location.id) {
+      <a mat-list-item [routerLink]="['/details', location.id]">
+        <mat-icon matListItemIcon>place</mat-icon>
+        <span matListItemTitle>{{ location.city }} ({{ location.country }})</span>
+        <span matListItemLine>{{ location.latitude }}, {{ location.longitude }}</span>
+      </a>
+    }
+  </mat-nav-list>
+}

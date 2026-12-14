@@ -1,3 +1,36 @@
-<h2>404 – Nie znaleziono strony</h2>
-<p>Nie można otworzyć adresu: <code>{{ url }}</code></p>
-<p><a routerLink="/">← Wróć do listy lokalizacji</a></p>
+<mat-button-toggle-group [value]="variant()" (change)="variant.set($event.value)">
+  <mat-button-toggle [value]="1">1</mat-button-toggle>
+  <mat-button-toggle [value]="2">2</mat-button-toggle>
+</mat-button-toggle-group>
+
+@if (variant() === 1) {
+  <mat-card appearance="outlined" class="error-card">
+    <mat-card-header>
+      <mat-icon mat-card-avatar class="warn-icon">warning</mat-icon>
+      <mat-card-title>404 – Nie znaleziono strony</mat-card-title>
+      <mat-card-subtitle>Żądany adres nie istnieje w aplikacji</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <p>Nie można otworzyć adresu: <code>{{ url }}</code></p>
+    </mat-card-content>
+    <mat-card-actions>
+      <a matButton="filled" routerLink="/">
+        <mat-icon>home</mat-icon> Wróć do listy lokalizacji
+      </a>
+    </mat-card-actions>
+  </mat-card>
+} @else {
+  <div class="error-screen">
+    <mat-icon class="big-icon">error_outline</mat-icon>
+    <h2>Ups! Strona nie istnieje</h2>
+    <p>Adres <code>{{ url }}</code> nie prowadzi do żadnego widoku.</p>
+    <div class="actions">
+      <a matButton="tonal" routerLink="/">
+        <mat-icon>home</mat-icon> Strona główna
+      </a>
+      <a matButton="outlined" [routerLink]="['/details', 1]">
+        <mat-icon>cloud</mat-icon> Pogoda w Szczecinie
+      </a>
+    </div>
+  </div>
+}

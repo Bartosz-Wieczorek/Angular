@@ -1,0 +1,30 @@
+.header-card,
+mat-button-toggle-group {
+  margin-bottom: 16px;
+}
+
+table {
+  width: 100%;
+}
+
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.card {
+  width: 200px;
+}
+
+.card p {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+}
